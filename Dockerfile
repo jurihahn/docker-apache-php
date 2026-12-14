@@ -28,8 +28,8 @@ RUN a2enmod rewrite ssl expires && \
     touch /etc/apache2/conf-available/expires.conf && a2enconf expires.conf && \
     a2ensite default-ssl
 
-# WID-SEC-2026-4517: the build fails unless Apache is 2.4.71 or newer and http2, md and vhost_alias stay off.
-ARG APACHE_MIN=2.4.71
+# WID-SEC-2026-4517, WID-SEC-2026-5165: the build fails unless Apache is 2.4.72 or newer and http2, md and vhost_alias stay off.
+ARG APACHE_MIN=2.4.72
 RUN v=$(dpkg-query -W -f='${Version}' apache2-bin) && \
     dpkg --compare-versions "$v" ge "$APACHE_MIN" || { echo "apache2-bin $v is older than $APACHE_MIN"; exit 1; }; \
     n=$(ls /etc/apache2/mods-enabled | grep -c -E '^(http2|md|vhost_alias)[.]load$'); \
